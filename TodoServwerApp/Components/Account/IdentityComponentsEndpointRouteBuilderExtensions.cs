@@ -14,7 +14,7 @@ namespace Microsoft.AspNetCore.Routing
 {
     internal static class IdentityComponentsEndpointRouteBuilderExtensions
     {
-        // These endpoints are required by the Identity Razor components defined in the /Components/Account/Pages directory of this project.
+        // Эти конечные точки необходимы компонентам Identity Razor, расположенным в каталоге /Components/Account/Pages этого проекта.
         public static IEndpointConventionBuilder MapAdditionalIdentityEndpoints(this IEndpointRouteBuilder endpoints)
         {
             ArgumentNullException.ThrowIfNull(endpoints);
@@ -56,7 +56,7 @@ namespace Microsoft.AspNetCore.Routing
                 [FromServices] SignInManager<ApplicationUser> signInManager,
                 [FromForm] string provider) =>
             {
-                // Clear the existing external cookie to ensure a clean login process
+                // Удаляем существующую внешнюю cookie, чтобы начать процесс входа с чистого состояния.
                 await context.SignOutAsync(IdentityConstants.ExternalScheme);
 
                 var redirectUrl = UriHelper.BuildRelative(
@@ -85,7 +85,7 @@ namespace Microsoft.AspNetCore.Routing
                 var userId = await userManager.GetUserIdAsync(user);
                 downloadLogger.LogInformation("User with ID '{UserId}' asked for their personal data.", userId);
 
-                // Only include personal data for download
+                // Включаем в выгрузку только персональные данные.
                 var personalData = new Dictionary<string, string>();
                 var personalDataProps = typeof(ApplicationUser).GetProperties().Where(
                     prop => Attribute.IsDefined(prop, typeof(PersonalDataAttribute)));

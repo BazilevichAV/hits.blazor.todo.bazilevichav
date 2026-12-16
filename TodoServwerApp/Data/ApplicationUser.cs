@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace TodoServwerApp.Data
 {
-    // Add profile data for application users by adding properties to the ApplicationUser class
+    // Добавляйте данные профиля пользователей приложения, создавая свойства в классе ApplicationUser.
     public class ApplicationUser : IdentityUser
     {
     }

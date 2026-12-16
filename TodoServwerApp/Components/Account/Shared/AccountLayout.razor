@@ -1,4 +1,4 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
 @layout TodoServwerApp.Components.Layout.MainLayout
 @inject NavigationManager NavigationManager
 
@@ -19,9 +19,9 @@ else
     {
         if (HttpContext is null)
         {
-            // If this code runs, we're currently rendering in interactive mode, so there is no HttpContext.
-            // The identity pages need to set cookies, so they require an HttpContext. To achieve this we
-            // must transition back from interactive mode to a server-rendered page.
+            // Если выполняется этот код, значит, сейчас используется интерактивный режим отображения, в котором HttpContext отсутствует.
+            // Страницам Identity необходимо устанавливать cookie, поэтому им требуется HttpContext. Для этого
+            // нужно вернуться из интерактивного режима к странице, отображаемой на сервере.
             NavigationManager.Refresh(forceReload: true);
         }
     }

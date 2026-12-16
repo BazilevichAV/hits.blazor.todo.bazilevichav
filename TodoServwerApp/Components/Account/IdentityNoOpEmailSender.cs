@@ -4,7 +4,7 @@ using TodoServwerApp.Data;
 
 namespace TodoServwerApp.Components.Account
 {
-    // Remove the "else if (EmailSender is IdentityNoOpEmailSender)" block from RegisterConfirmation.razor after updating with a real implementation.
+    // После добавления полноценной реализации удалите блок «else if (EmailSender is IdentityNoOpEmailSender)» из RegisterConfirmation.razor.
     internal sealed class IdentityNoOpEmailSender : IEmailSender<ApplicationUser>
     {
         private readonly IEmailSender emailSender = new NoOpEmailSender();

@@ -1,4 +1,4 @@
-﻿@page "/Account/Manage/ExternalLogins"
+@page "/Account/Manage/ExternalLogins"
 
 @using Microsoft.AspNetCore.Authentication
 @using Microsoft.AspNetCore.Identity
@@ -132,7 +132,7 @@
             RedirectManager.RedirectToCurrentPageWithStatus("Error: The external login was not added. External logins can only be associated with one account.", HttpContext);
         }
 
-        // Clear the existing external cookie to ensure a clean login process
+        // Удаляем существующую внешнюю cookie, чтобы начать процесс входа с чистого состояния.
         await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
 
         RedirectManager.RedirectToCurrentPageWithStatus("The external login was added.", HttpContext);

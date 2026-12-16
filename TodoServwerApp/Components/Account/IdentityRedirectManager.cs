@@ -20,14 +20,14 @@ namespace TodoServwerApp.Components.Account
         {
             uri ??= "";
 
-            // Prevent open redirects.
+            // Защита от перенаправлений на внешние адреса.
             if (!Uri.IsWellFormedUriString(uri, UriKind.Relative))
             {
                 uri = navigationManager.ToBaseRelativePath(uri);
             }
 
-            // During static rendering, NavigateTo throws a NavigationException which is handled by the framework as a redirect.
-            // So as long as this is called from a statically rendered Identity component, the InvalidOperationException is never thrown.
+            // При статическом отображении NavigateTo вызывает NavigationException, которую платформа обрабатывает как перенаправление.
+            // Поэтому при вызове из статически отображаемого компонента Identity исключение InvalidOperationException не возникает.
             navigationManager.NavigateTo(uri);
             throw new InvalidOperationException($"{nameof(IdentityRedirectManager)} can only be used during static rendering.");
         }

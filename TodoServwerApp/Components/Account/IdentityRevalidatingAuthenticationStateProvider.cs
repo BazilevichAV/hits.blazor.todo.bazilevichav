@@ -7,8 +7,8 @@ using TodoServwerApp.Data;
 
 namespace TodoServwerApp.Components.Account
 {
-    // This is a server-side AuthenticationStateProvider that revalidates the security stamp for the connected user
-    // every 30 minutes an interactive circuit is connected.
+    // Это серверный AuthenticationStateProvider, который повторно проверяет маркер безопасности подключённого пользователя
+    // каждые 30 минут, пока существует интерактивное подключение.
     internal sealed class IdentityRevalidatingAuthenticationStateProvider(
             ILoggerFactory loggerFactory,
             IServiceScopeFactory scopeFactory,
@@ -20,7 +20,7 @@ namespace TodoServwerApp.Components.Account
         protected override async Task<bool> ValidateAuthenticationStateAsync(
             AuthenticationState authenticationState, CancellationToken cancellationToken)
         {
-            // Get the user manager from a new scope to ensure it fetches fresh data
+            // Получаем менеджер пользователей из новой области, чтобы гарантировать загрузку актуальных данных.
             await using var scope = scopeFactory.CreateAsyncScope();
             var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
             return await ValidateSecurityStampAsync(userManager, authenticationState.User);

@@ -115,10 +115,10 @@
     }
 
     .nav-scrollable {
-        /* Never collapse the sidebar for wide screens */
+        /* Не сворачивать боковую панель на широких экранах */
         display: block;
 
-        /* Allow sidebar to scroll for tall menus */
+        /* Разрешить прокрутку боковой панели для длинных меню */
         height: calc(100vh - 3.5rem);
         overflow-y: auto;
     }

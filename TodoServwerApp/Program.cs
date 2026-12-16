@@ -15,7 +15,7 @@ namespace TodoServwerApp
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
+            // Добавляем службы в контейнер.
             builder.Services.AddRazorComponents()
                 .AddInteractiveServerComponents();
 
@@ -47,7 +47,7 @@ namespace TodoServwerApp
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
+            // Настраиваем конвейер обработки HTTP-запросов.
             if (app.Environment.IsDevelopment())
             {
                 app.UseMigrationsEndPoint();
@@ -55,7 +55,7 @@ namespace TodoServwerApp
             else
             {
                 app.UseExceptionHandler("/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+                // Значение HSTS по умолчанию — 30 дней. Для рабочей среды его можно изменить. Подробнее: https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
 
@@ -69,7 +69,7 @@ namespace TodoServwerApp
             app.MapRazorComponents<App>()
                 .AddInteractiveServerRenderMode();
 
-            // Add additional endpoints required by the Identity /Account Razor components.
+            // Добавляем дополнительные конечные точки, необходимые компонентам Identity Razor из раздела /Account.
             app.MapAdditionalIdentityEndpoints();
 
             app.Run();
